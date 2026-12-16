@@ -1197,6 +1197,31 @@ header.top .top-in { position: relative; }
 .dex { display: grid; gap: 3px; padding: 10px 12px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
 .dex small { font-weight: 500; color: var(--accent-hi); font-size: 12px; }
 
+/* gatinho de fundo + cards de vidro */
+#cat { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; visibility: hidden;
+  transition: opacity 600ms var(--io), visibility 0s linear 600ms; }
+.cat-on #cat { opacity: 1; visibility: visible; transition: opacity 600ms var(--io); }
+.cat-on body { background: transparent; }
+#cat video { width: 100%; height: 100%; object-fit: cover; object-position: 48% 40%; display: block; }
+#cat::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(rgba(8, 7, 12, .58), rgba(8, 7, 12, .24) 55%, rgba(8, 7, 12, .5)); }
+.cat-on #v-criar .h, .cat-on #v-criar .sub { text-shadow: 0 2px 14px rgba(0, 0, 0, .75); }
+.cat-on #v-criar .sub { color: #d6d0e4; }
+.cat-on #app #v-criar .style {
+  background-color: rgba(14, 11, 21, .38); border-color: rgba(255, 255, 255, .15);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2); backdrop-filter: blur(5px) saturate(1.2);
+}
+.cat-on #app #v-criar .style .d { color: #cfc8de; }
+.cat-on #app #v-criar .style:is(:hover, :active, :focus-visible) {
+  background-color: rgba(46, 26, 84, .45); border-color: var(--accent-hi); outline: none;
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, .55), 0 0 22px rgba(139, 92, 246, .65), inset 0 0 18px rgba(139, 92, 246, .22);
+}
+@media (max-width: 759px) {
+  #cat video { position: absolute; left: 0; bottom: 0; height: 68%; object-position: 46% 50%;
+    -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); }
+  .cat-on #app #v-criar .style { background-color: rgba(14, 11, 21, .28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+}
+
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
