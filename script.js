@@ -2159,3 +2159,24 @@ document.addEventListener('change', (e) => {
   }
 });
 
+route();
+/* ================= GATINHO DE FUNDO (só na tela "Qual treino hoje?") ================= */
+(function catBackground() {
+  const box = document.createElement('div');
+  box.id = 'cat'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<video muted loop playsinline preload="none" poster="gato.jpg" src="gato.mp4"></video>';
+  $('#app').prepend(box);
+  const v = $('video', box);
+  v.muted = true;
+  const sync = () => {
+    const on = location.hash === '#criar';
+    document.documentElement.classList.toggle('cat-on', on);
+    if (on && !document.hidden && !reduced()) v.play().catch(() => { });
+    else v.pause();
+  };
+  window.addEventListener('hashchange', sync);
+  document.addEventListener('visibilitychange', sync);
+  /* se o navegador bloquear o autoplay, começa no primeiro toque */
+  document.addEventListener('pointerdown', () => { if (v.paused) sync(); }, { passive: true });
+  sync();
+})();
