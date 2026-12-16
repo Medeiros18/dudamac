@@ -1,20 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>APEX // Treinos de Musculação &amp; Hyrox</title>
-  <meta name="claude:search" content="App de treino em português para montar rotinas de academia. Tela inicial com login e constelação fitness 3D interativa, escolha de estilos (peito, costas, ombro, bíceps, tríceps, low e high volume, Hyrox), recomendações, biblioteca com centenas de exercícios, anotação de cargas, gráfico de progressão e um treinador com IA que responde perguntas prontas sobre o plano e os registros. Visual preto com detalhes em roxo." />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<title>Apex treinos</title>
+  <meta name="claude:search" content="App de treino em português para montar rotinas de academia. Tela inicial com login e constelação fitness 3D interativa, escolha do músculo e dos exercícios (incluindo perna), perfil do usuário, biblioteca com centenas de exercícios, anotação de cargas e gráfico de progressão. Visual preto com detalhes em roxo." />
   <meta name="claude:viewport-fit-sides" content="cover" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-  <!-- TELA INICIAL -->
+<!-- TELA INICIAL -->
   <section id="intro" aria-label="Tela inicial" class="min-h-screen flex items-center justify-center p-3 sm:p-5 lg:p-6 bg-[#06050a] selection:bg-purple-600 selection:text-white">
     <main class="w-full max-w-[1360px] min-h-[88vh] lg:h-[860px] bg-[#0b0a10] border border-zinc-800/80 rounded-[28px] sm:rounded-[34px] shadow-[0_25px_90px_-15px_rgba(124,58,237,0.28)] flex flex-col lg:flex-row overflow-hidden relative">
 
@@ -352,9 +351,9 @@
           <a class="tab" data-tab="criar" href="#criar">Criar</a>
           <a class="tab" data-tab="treino" href="#treino">Meu treino</a>
           <a class="tab" data-tab="progressao" href="#progressao">Progressão</a>
-          <a class="tab" data-tab="treinador" href="#treinador">Treinador</a>
           <a class="tab" data-tab="exercicios" href="#exercicios">Exercícios</a>
         </nav>
+        <div class="profile" id="profile"></div>
       </div>
     </header>
 
@@ -362,7 +361,6 @@
       <section id="v-criar" class="view" hidden></section>
       <section id="v-treino" class="view" hidden></section>
       <section id="v-progressao" class="view" hidden></section>
-      <section id="v-treinador" class="view" hidden></section>
       <section id="v-exercicios" class="view" hidden></section>
     </main>
   </div>
@@ -371,5 +369,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
+
+
 </body>
 </html>
