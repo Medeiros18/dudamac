@@ -2159,3 +2159,4 @@ document.addEventListener('change', (e) => {
   }
 });
 
+route();
